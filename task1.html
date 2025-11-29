@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 400px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .temp-display {
+            background: #f8f8f8;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .temp-value {
+            font-size: 48px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .status {
+            font-size: 24px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .status.normal {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.fever {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Temperature Checker</h1>
+
+        <div class="temp-display">
+            <p>Temperature</p>
+            <div class="temp-value" id="tempValue">--</div>
+            <div id="status"></div>
+        </div>
+
+        <button onclick="checkTemperature()">Check Temperature</button>
+
+        <p style="margin-top: 20px; font-size: 14px; color: #666;">
+            Temperature 100 se upar = Fever<br>
+            Temperature 100 se neeche = Normal
+        </p>
+    </div>
+
+    <script>
+        function checkTemperature() {
+            // Random temperature generate karein 95 se 105 ke beech with decimal
+            const temperature = (Math.random() * (105 - 95) + 95).toFixed(1);
+            
+            // Temperature display karein
+            document.getElementById('tempValue').textContent = temperature + ' F';
+            
+            // Status check karein
+            const statusDiv = document.getElementById('status');
+            
+            if (temperature > 100) {
+                // Fever hai
+                statusDiv.className = 'status fever';
+                statusDiv.textContent = 'FEVER';
+            } else {
+                // Normal hai
+                statusDiv.className = 'status normal';
+                statusDiv.textContent = 'NORMAL';
+            }
+        }
+
+        // Page load hote hi ek baar temperature check karein
+        window.onload = function() {
+            checkTemperature();
+        };
+    </script>
+</body>
+</html

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Even Number Finder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            font-size: 28px;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            background: #f7fafc;
+            padding: 6px;
+            border-radius: 12px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #718096;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            outline: none;
+        }
+        
+        input[type="text"]:focus, input[type="number"]:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .generate-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .generate-btn {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+        }
+        
+        .generate-btn:hover {
+            box-shadow: 0 6px 20px rgba(72, 187, 120, 0.5);
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 24px;
+            background: #f7fafc;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .result.show {
+            display: block;
+        }
+        
+        .result-title {
+            font-weight: 700;
+            color: #2d3748;
+            font-size: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .generated-numbers {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .generated-label {
+            font-size: 12px;
+            color: #718096;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .numbers-display {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .number-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 18px;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+        
+        .number-badge.even {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            box-shadow: 0 2px 8px rgba(72, 187, 120, 0.3);
+        }
+        
+        .number-badge.odd {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+            box-shadow: 0 2px 8px rgba(237, 137, 54, 0.3);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #667eea;
+            margin-bottom: 4px;
+        }
+        
+        .stat-value.even {
+            color: #48bb78;
+        }
+        
+        .stat-value.odd {
+            color: #ed8936;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: #a0aec0;
+            padding: 20px;
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 24px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .generate-controls {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="icon">🔢</div>
+            <h1>Even Number Finder</h1>
+            <p class="subtitle">Find even numbers or generate random ones</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('manual')">✍️ Manual Input</button>
+            <button class="tab" onclick="switchTab('generate')">🎲 Generate Random</button>
+        </div>
+        
+        <div id="manualTab" class="tab-content active">
+            <div class="input-group">
+                <label for="arrayInput">Enter Numbers</label>
+                <input 
+                    type="text" 
+                    id="arrayInput" 
+                    placeholder="e.g., 1, 2, 3, 4, 5, 6, 7, 8"
+                    onkeypress="handleEnter(event)"
+                >
+            </div>
+            <button onclick="countEvenNumbers()">🔍 Find Even Numbers</button>
+        </div>
+        
+        <div id="generateTab" class="tab-content">
+            <div class="generate-controls">
+                <div class="input-group">
+                    <label for="countInput">How Many Numbers?</label>
+                    <input 
+                        type="number" 
+                        id="countInput" 
+                        value="10"
+                        min="1"
+                        max="50"
+                    >
+                </div>
+                <div class="input-group">
+                    <label for="rangeInput">Max Number</label>
+                    <input 
+                        type="number" 
+                        id="rangeInput" 
+                        value="100"
+                        min="10"
+                        max="1000"
+                    >
+                </div>
+            </div>
+            <button class="generate-btn" onclick="generateAndAnalyze()">🎲 Generate & Analyze</button>
+        </div>
+        
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            if (tabName === 'manual') {
+                document.getElementById('manualTab').classList.add('active');
+            } else {
+                document.getElementById('generateTab').classList.add('active');
+            }
+            
+            // Clear results
+            document.getElementById('result').classList.remove('show');
+        }
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                countEvenNumbers();
+            }
+        }
+
+        function generateAndAnalyze() {
+            const count = parseInt(document.getElementById('countInput').value) || 10;
+            const maxRange = parseInt(document.getElementById('rangeInput').value) || 100;
+            
+            // Generate random numbers
+            let numbers = [];
+            for (let i = 0; i < count; i++) {
+                numbers.push(Math.floor(Math.random() * maxRange) + 1);
+            }
+            
+            // Analyze the generated numbers
+            analyzeNumbers(numbers, true);
+        }
+
+        function countEvenNumbers() {
+            let input = document.getElementById('arrayInput').value.trim();
+            let resultDiv = document.getElementById('result');
+            
+            // Validate input
+            if (!input) {
+                resultDiv.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">⚠️</div>
+                        <p>Please enter some numbers first!</p>
+                    </div>
+                `;
+                resultDiv.classList.add('show');
+                return;
+            }
+            
+            // Parse numbers
+            let numbers = input.split(',').map(str => str.trim()).filter(str => str !== '').map(Number);
+            
+            // Check for invalid numbers
+            if (numbers.some(isNaN)) {
+                resultDiv.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">❌</div>
+                        <p>Please enter valid numbers only!</p>
+                    </div>
+                `;
+                resultDiv.classList.add('show');
+                return;
+            }
+            
+            analyzeNumbers(numbers, false);
+        }
+
+        function analyzeNumbers(numbers, showGenerated) {
+            let resultDiv = document.getElementById('result');
+            
+            // Find even and odd numbers
+            let evenNumbers = [];
+            let oddNumbers = [];
+            
+            for (let i = 0; i < numbers.length; i++) {
+                if (numbers[i] % 2 === 0) {
+                    evenNumbers.push(numbers[i]);
+                } else {
+                    oddNumbers.push(numbers[i]);
+                }
+            }
+            
+            let generatedHTML = '';
+            if (showGenerated) {
+                let allBadges = numbers.map(num => {
+                    const type = num % 2 === 0 ? 'even' : 'odd';
+                    return `<span class="number-badge ${type}">${num}</span>`;
+                }).join('');
+                
+                generatedHTML = `
+                    <div class="generated-numbers">
+                        <div class="generated-label">🎲 Generated Numbers</div>
+                        <div class="numbers-display">${allBadges}</div>
+                    </div>
+                `;
+            }
+            
+            // Display results
+            if (evenNumbers.length > 0) {
+                let evenBadgesHTML = evenNumbers.map(num => 
+                    `<span class="number-badge even">${num}</span>`
+                ).join('');
+                
+                let oddBadgesHTML = oddNumbers.length > 0 ? `
+                    <div style="margin-top: 16px;">
+                        <div class="generated-label">Odd Numbers</div>
+                        <div class="numbers-display">
+                            ${oddNumbers.map(num => `<span class="number-badge odd">${num}</span>`).join('')}
+                        </div>
+                    </div>
+                ` : '';
+                
+                resultDiv.innerHTML = `
+                    ${generatedHTML}
+                    <div class="result-title">✨ Analysis Results</div>
+                    <div class="generated-label">Even Numbers</div>
+                    <div class="numbers-display">${evenBadgesHTML}</div>
+                    ${oddBadgesHTML}
+                    <div class="stats">
+                        <div class="stat-box">
+                            <div class="stat-value even">${evenNumbers.length}</div>
+                            <div class="stat-label">Even</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value odd">${oddNumbers.length}</div>
+                            <div class="stat-label">Odd</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">${numbers.length}</div>
+                            <div class="stat-label">Total</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    ${generatedHTML}
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <p><strong>No even numbers found!</strong><br>All numbers are odd.</p>
+                    </div>
+                `;
+            }
+            
+            resultDiv.classList.add('show');
+        }
+    </script>
+</body>
+</html>
